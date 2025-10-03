@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Proyectos Estudiantiles</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de Login -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-container">
+                <h1>Sistema de Gestión de Proyectos</h1>
+                <div class="login-form">
+                    <h2>Iniciar Sesión</h2>
+                    <div class="form-group">
+                        <label>Tipo de Usuario:</label>
+                        <div class="role-buttons">
+                            <button type="button" class="role-btn" data-role="DOCENTE" onclick="selectRole('DOCENTE')">
+                                👨‍🏫 Docente
+                            </button>
+                            <button type="button" class="role-btn" data-role="ESTUDIANTE" onclick="selectRole('ESTUDIANTE')">
+                                👨‍🎓 Estudiante
+                            </button>
+                            <button type="button" class="role-btn" data-role="ADMINISTRADOR" onclick="selectRole('ADMINISTRADOR')">
+                                👨‍💼 Administrador
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Usuario:</label>
+                        <input type="text" id="loginUsername" placeholder="Ingrese su nombre de usuario">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña:</label>
+                        <input type="password" id="loginPassword" placeholder="Ingrese su contraseña">
+                    </div>
+                    <button onclick="performLogin()" class="btn-primary btn-login">Iniciar Sesión</button>
+
+                    <!-- Usuarios de prueba -->
+                    <div class="demo-users">
+                        <h4>Usuarios de Prueba:</h4>
+                        <p><strong>Docente:</strong> prof_garcia / password123</p>
+                        <p><strong>Estudiante:</strong> estudiante_juan / password123</p>
+                        <p><strong>Estudiante:</strong> estudiante_maria / password123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aplicación Principal -->
+        <div id="mainApp" class="main-app" style="display: none;">
+            <header>
+                <h1>Sistema de Gestión de Proyectos</h1>
+                <div class="user-header">
+                    <span id="userWelcome"></span>
+                    <button onclick="logout()" class="btn-secondary">Cerrar Sesión</button>
+                </div>
+            </header>
+
+            <!-- Navegación Dinámica -->
+            <nav id="mainNav" class="main-nav">
+                <!-- Se generará dinámicamente según el rol -->
+            </nav>
+
+            <!-- PANEL DE DOCENTE -->
+            <div id="docentePanel" class="role-panel">
+                <!-- Gestión de Proyectos -->
+                <section id="docenteProjects" class="section active">
+                    <h2>Mis Proyectos</h2>
+
+                    <div class="form-container">
+                        <h3>Crear Nuevo Proyecto</h3>
+                        <div class="form-group">
+                            <label>Título del Proyecto:</label>
+                            <input type="text" id="docenteProjectTitle" placeholder="Ej: Sistema de Gestión Académica">
+                        </div>
+                        <div class="form-group">
+                            <label>Área de Investigación:</label>
+                            <select id="docenteProjectArea">
+                                <option value="">Seleccionar área</option>
+                                <option value="Ingeniería de Software">Ingeniería de Software</option>
+                                <option value="Inteligencia Artificial">Inteligencia Artificial</option>
+                                <option value="Bases de Datos">Bases de Datos</option>
+                                <option value="Redes y Comunicaciones">Redes y Comunicaciones</option>
+                                <option value="Seguridad Informática">Seguridad Informática</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción:</label>
+                            <textarea id="docenteProjectDescription" placeholder="Describe los objetivos y alcance del proyecto"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha de Inicio:</label>
+                            <input type="date" id="docenteProjectStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha de Finalización:</label>
+                            <input type="date" id="docenteProjectEndDate">
+                        </div>
+                        <button onclick="createProjectAsDocente()" class="btn-primary">Crear Proyecto</button>
+                    </div>
+
+                    <div class="list-container">
+                        <h3>Mis Proyectos Registrados</h3>
+                        <div id="docenteProjectsList" class="items-list"></div>
+                    </div>
+                </section>
+
+                <!-- Gestión de Estudiantes -->
+                <section id="docenteStudents" class="section">
+                    <h2>Gestión de Estudiantes</h2>
+
+                    <div class="form-container">
+                        <h3>Asignar Estudiante a Proyecto</h3>
+                        <div class="form-group">
+                            <label>Proyecto:</label>
+                            <select id="docenteAssignProject">
+                                <option value="">Seleccionar proyecto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Estudiante:</label>
+                            <select id="docenteAssignStudent">
+                                <option value="">Seleccionar estudiante</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Rol en el Proyecto:</label>
+                            <select id="docenteAssignRole">
+                                <option value="INTEGRANTE">Integrante Principal</option>
+                                <option value="COLABORADOR">Colaborador</option>
+                            </select>
+                        </div>
+                        <button onclick="assignStudentAsDocente()" class="btn-primary">Asignar Estudiante</button>
+                    </div>
+
+                    <div class="list-container">
+                        <h3>Estudiantes Asignados</h3>
+                        <div id="docenteAssignmentsList" class="items-list"></div>
+                    </div>
+                </section>
+
+                <!-- Ver Entregables -->
+                <section id="docenteDeliverables" class="section">
+                    <h2>Entregables de Estudiantes</h2>
+                    <div class="list-container">
+                        <div class="filters">
+                            <select id="docenteDeliverableProjectFilter">
+                                <option value="">Todos los proyectos</option>
+                            </select>
+                            <button onclick="loadDocenteDeliverables()" class="btn-secondary">Filtrar</button>
+                        </div>
+                        <div id="docenteDeliverablesList" class="items-list"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PANEL DE ESTUDIANTE -->
+            <div id="estudiantePanel" class="role-panel">
+                <!-- Proyectos Asignados -->
+                <section id="estudianteProjects" class="section active">
+                    <h2>Mis Proyectos</h2>
+                    <div class="list-container">
+                        <div id="estudianteProjectsList" class="items-list"></div>
+                    </div>
+                </section>
+
+                <!-- Subir Entregables -->
+                <section id="estudianteDeliverables" class="section">
+                    <h2>Mis Entregables</h2>
+
+                    <div class="form-container">
+                        <h3>Subir Nuevo Entregable</h3>
+                        <div class="form-group">
+                            <label>Proyecto:</label>
+                            <select id="estudianteDeliverableProject">
+                                <option value="">Seleccionar proyecto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Título del Entregable:</label>
+                            <input type="text" id="estudianteDeliverableTitle" placeholder="Ej: Análisis de Requerimientos">
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción:</label>
+                            <textarea id="estudianteDeliverableDescription" placeholder="Describe el contenido del entregable"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Seleccionar Archivo:</label>
+                            <input type="file" id="estudianteDeliverableFile" accept=".pdf,.doc,.docx,.txt,.jpg,.png" class="file-input">
+                            <small class="file-help">Formatos permitidos: PDF, DOC, DOCX, TXT, JPG, PNG (máx. 10MB)</small>
+                        </div>
+                        <button onclick="uploadDeliverableWithFile()" class="btn-primary">Subir Entregable</button>
+                    </div>
+
+                    <div class="list-container">
+                        <h3>Mis Entregables</h3>
+                        <div id="estudianteDeliverablesList" class="items-list"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PANEL DE ADMINISTRADOR -->
+            <div id="administradorPanel" class="role-panel">
+                <!-- Gestión de Usuarios -->
+                <section id="adminUsers" class="section active">
+                    <h2>Gestión de Usuarios</h2>
+
+                    <div class="form-container">
+                        <h3>Crear Nuevo Usuario</h3>
+                        <div class="form-group">
+                            <label>Nombre de Usuario:</label>
+                            <input type="text" id="adminUserUsername" placeholder="nombre_usuario">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña:</label>
+                            <input type="password" id="adminUserPassword" placeholder="password123">
+                        </div>
+                        <div class="form-group">
+                            <label>Rol:</label>
+                            <select id="adminUserRole">
+                                <option value="ESTUDIANTE">Estudiante</option>
+                                <option value="DOCENTE">Docente</option>
+                                <option value="ADMINISTRADOR">Administrador</option>
+                            </select>
+                        </div>
+                        <button onclick="createUserAsAdmin()" class="btn-primary">Crear Usuario</button>
+                    </div>
+
+                    <div class="list-container">
+                        <h3>Usuarios del Sistema</h3>
+                        <div class="filters">
+                            <select id="adminUserRoleFilter">
+                                <option value="">Todos los roles</option>
+                                <option value="DOCENTE">Docentes</option>
+                                <option value="ESTUDIANTE">Estudiantes</option>
+                                <option value="ADMINISTRADOR">Administradores</option>
+                            </select>
+                            <button onclick="loadAdminUsers()" class="btn-secondary">Filtrar</button>
+                        </div>
+                        <div id="adminUsersList" class="items-list"></div>
+                    </div>
+                </section>
+
+                <!-- Ver Todos los Proyectos -->
+                <section id="adminProjects" class="section">
+                    <h2>Todos los Proyectos</h2>
+                    <div class="list-container">
+                        <div class="filters">
+                            <select id="adminProjectStatusFilter">
+                                <option value="">Todos los estados</option>
+                                <option value="EN_CURSO">En Curso</option>
+                                <option value="FINALIZADO">Finalizado</option>
+                                <option value="ARCHIVADO">Archivado</option>
+                            </select>
+                            <button onclick="loadAdminProjects()" class="btn-secondary">Filtrar</button>
+                        </div>
+                        <div id="adminProjectsList" class="items-list"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Mensajes -->
+        <div id="messages" class="messages"></div>
+    </div>
+
+    <script src="js/app.js?v=4.0"></script>
+</body>
+</html>

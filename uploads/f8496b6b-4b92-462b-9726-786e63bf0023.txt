@@ -1,0 +1,4 @@
+usuarios MySQL
+larry --> 3202964025Larry. ---> localhost
+usuarios PostgreSQL
+postgres --> postgres123 --> proyectodb
